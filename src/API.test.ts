@@ -1,8 +1,14 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { http, HttpResponse } from "msw";
 import { server } from "./test/server";
 import { api } from "./API";
-import { mockMovie, mockCredits, mockMoviesPage1, BASE } from "./test/handlers";
+import {
+  BASE,
+  INVALID_MOVIE_IDS,
+  mockCredits,
+  mockMovie,
+  mockMoviesPage1,
+} from "./test/handlers";
 
 /**
  * Mocks GET /api/movies and returns a getter for the last request URL.
@@ -135,6 +141,25 @@ describe("api.fetchCredits", () => {
 
     await expect(api.fetchCredits("123")).rejects.toThrow("API error: 500");
   });
+});
+
+describe.each([
+  ["fetchMovie", api.fetchMovie],
+  ["fetchCredits", api.fetchCredits],
+])("api.%s with an invalid id", (_name, fetchById) => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it.each(INVALID_MOVIE_IDS)(
+    "rejects %j without sending a request",
+    async (movieId) => {
+      const fetchSpy = vi.spyOn(globalThis, "fetch");
+
+      await expect(fetchById(movieId)).rejects.toThrow("Invalid movie id");
+      expect(fetchSpy).not.toHaveBeenCalled();
+    },
+  );
 });
 
 describe("api.fetchTopRatedMovies", () => {

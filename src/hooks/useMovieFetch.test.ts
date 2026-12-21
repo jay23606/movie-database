@@ -1,8 +1,14 @@
 import { renderHook, waitFor } from "@testing-library/react";
 import { http, HttpResponse } from "msw";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { server } from "../test/server";
-import { mockCredits, mockMovie, BASE } from "../test/handlers";
+import { api } from "../API";
+import {
+  BASE,
+  INVALID_MOVIE_IDS,
+  mockCredits,
+  mockMovie,
+} from "../test/handlers";
 import { TTL_MS } from "../helpers";
 import useMovieFetch from "./useMoviesFetch";
 
@@ -193,5 +199,27 @@ describe("useMovieFetch", () => {
 
     const parsed = JSON.parse(cached ?? "{}") as { data: { title: string } };
     expect(parsed.data.title).toBe(mockMovie.title);
+  });
+
+  describe("with an invalid movie id", () => {
+    afterEach(() => {
+      vi.restoreAllMocks();
+    });
+
+    it.each(INVALID_MOVIE_IDS)("does not fetch or cache %j", (movieId) => {
+      const fetchMovie = vi.spyOn(api, "fetchMovie");
+      const fetchCredits = vi.spyOn(api, "fetchCredits");
+
+      const { result } = renderHook(() => useMovieFetch(movieId));
+
+      expect(result.current).toEqual({
+        state: null,
+        loading: false,
+        error: false,
+      });
+      expect(fetchMovie).not.toHaveBeenCalled();
+      expect(fetchCredits).not.toHaveBeenCalled();
+      expect(localStorage.getItem(movieId)).toBeNull();
+    });
   });
 });

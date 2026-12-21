@@ -3,6 +3,15 @@ import type { MoviePropTypes } from "../Global.props";
 
 export const BASE = "http://localhost:3001";
 
+/** Movie IDs that must never reach the backend: empty, non-numeric or path-like. */
+export const INVALID_MOVIE_IDS = [
+  "",
+  ".",
+  "..",
+  "12a",
+  "../movies?searchTerm=x#",
+];
+
 export const mockMovie: MoviePropTypes = {
   adult: false,
   backdrop_path: "/backdrop.jpg",

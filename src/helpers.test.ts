@@ -5,6 +5,7 @@ import {
   encodeSearchTerm,
   getCacheKey,
   getPersistedState,
+  isValidMovieId,
   pruneSearchCache,
   setPersistedState,
 } from "./helpers";
@@ -47,6 +48,18 @@ describe("encodeSearchTerm", () => {
   it("replaces unpaired surrogates with U+FFFD instead of throwing", () => {
     expect(encodeSearchTerm("a\uD83C")).toBe("a%EF%BF%BD");
     expect(encodeSearchTerm("\uDE00b")).toBe("%EF%BF%BDb");
+  });
+});
+
+describe("isValidMovieId", () => {
+  it("accepts numeric IDs", () => {
+    expect(isValidMovieId("123")).toBe(true);
+  });
+
+  it("rejects empty, non-numeric and path-like IDs", () => {
+    expect(isValidMovieId("")).toBe(false);
+    expect(isValidMovieId("12a")).toBe(false);
+    expect(isValidMovieId("../movies?searchTerm=x#")).toBe(false);
   });
 });
 

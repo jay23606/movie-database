@@ -89,6 +89,17 @@ function encodeSearchTerm(searchTerm: string): string {
   return encodeURIComponent(searchTerm.replace(/\p{Cs}/gu, "\uFFFD"));
 }
 
+const MOVIE_ID_RE = /^\d+$/;
+
+/**
+ * Checks that a movie ID from the URL is a plain numeric TMDB ID.
+ * @param movieId - The movie ID from the route params, if any.
+ * @returns True if the ID is one or more digits.
+ */
+function isValidMovieId(movieId: string | undefined): movieId is string {
+  return movieId !== undefined && MOVIE_ID_RE.test(movieId);
+}
+
 function getCacheKey(prefix: string, searchTerm: string): string {
   return searchTerm
     ? `${prefix}Search_${encodeSearchTerm(searchTerm)}`
@@ -138,6 +149,7 @@ export {
   encodeSearchTerm,
   getCacheKey,
   getPersistedState,
+  isValidMovieId,
   pruneSearchCache,
   setPersistedState,
 };
