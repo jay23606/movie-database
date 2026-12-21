@@ -2,24 +2,19 @@ import { renderHook, waitFor } from "@testing-library/react";
 import { http, HttpResponse } from "msw";
 import { describe, expect, it } from "vitest";
 import { server } from "../test/server";
+import { captureRequest } from "../test/captureRequest";
 import { mockMovie, BASE } from "../test/handlers";
 import type { MoviesState } from "./props";
 import useUpcomingMovies from "./useUpcomingMovies";
 
 describe("useUpcomingMovies", () => {
   it("fetches from /api/movies/upcoming on mount", async () => {
-    let capturedUrl = "";
-    server.use(
-      http.get(`${BASE}/api/movies/upcoming`, ({ request }) => {
-        capturedUrl = request.url;
-        return HttpResponse.json({
-          page: 1,
-          results: [mockMovie],
-          total_pages: 1,
-          total_results: 1,
-        } satisfies MoviesState);
-      }),
-    );
+    const request = captureRequest("/api/movies/upcoming", {
+      page: 1,
+      results: [mockMovie],
+      total_pages: 1,
+      total_results: 1,
+    } satisfies MoviesState);
 
     const { result } = renderHook(() => useUpcomingMovies());
 
@@ -27,7 +22,7 @@ describe("useUpcomingMovies", () => {
       expect(result.current.loading).toBe(false);
     });
 
-    expect(capturedUrl).toContain("/api/movies/upcoming");
+    expect(request()?.href).toContain("/api/movies/upcoming");
     expect(result.current.state.results).toHaveLength(1);
   });
 

@@ -1,7 +1,9 @@
 import { http, HttpResponse } from "msw";
+import { BACKEND_API_URL } from "../config";
 import type { MoviePropTypes } from "../Global.props";
 
-export const BASE = "http://localhost:3001";
+/** The mocked backend origin; same value the app reads from VITE_BACKEND_API_URL. */
+export const BASE = BACKEND_API_URL;
 
 /** Movie IDs that must never reach the backend: empty, non-numeric or path-like. */
 export const INVALID_MOVIE_IDS = [

@@ -52,6 +52,8 @@ afterEach(() => {
   server.resetHandlers();
   (localStorage.clear as () => void)();
   vi.clearAllMocks();
+  // Undo vi.spyOn() so a spy in one test never leaks into the next.
+  vi.restoreAllMocks();
 });
 afterAll(() => {
   server.close();
