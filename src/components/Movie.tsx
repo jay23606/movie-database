@@ -1,7 +1,6 @@
 import React, { useEffect } from "react";
 import { useParams } from "react-router-dom";
 import { IMAGE_BASE_URL, POSTER_SIZE } from "../config";
-import { isValidMovieId } from "../helpers";
 import useMovieFetch from "../hooks/useMoviesFetch";
 import NoImage from "../images/no_image.jpg";
 import Actor from "./Actor";
@@ -12,6 +11,8 @@ import MovieInfo from "./MovieInfo";
 import MovieInfoBar from "./MovieInfoBar";
 import NotFound from "./NotFound";
 import Spinner from "./Spinner";
+
+const MOVIE_ID_RE = /^\d+$/;
 
 /* v8 ignore next 7 */
 const appNamePromise: Promise<string> = fetch("manifest.json")
@@ -41,7 +42,7 @@ function Movie(): React.JSX.Element {
     });
   }, [movie, movieId]);
 
-  if (!isValidMovieId(movieId)) {
+  if (!movieId || !MOVIE_ID_RE.test(movieId)) {
     return <NotFound />;
   }
 

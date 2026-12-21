@@ -1,17 +1,12 @@
 import { useEffect, useState } from "react";
 import { api } from "../API";
-import {
-  getPersistedState,
-  isValidMovieId,
-  setPersistedState,
-} from "../helpers";
+import { getPersistedState, setPersistedState } from "../helpers";
 import type { MovieState } from "./props";
 
 /**
  * Custom hook for fetching movie data.
  *
- * @param movieId - The ID of the movie to fetch. A non-numeric ID is never
- * sent to the API or used as a cache key; the hook just reports no movie.
+ * @param movieId - The ID of the movie to fetch.
  * @returns An object containing the movie state, loading status, and error status.
  */
 function useMovieFetch(movieId: string): {
@@ -22,11 +17,8 @@ function useMovieFetch(movieId: string): {
   const [state, setState] = useState<MovieState | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
-  const isValid = isValidMovieId(movieId);
 
   useEffect(() => {
-    if (!isValid) return;
-
     const fetchMovie = async () => {
       const sessionState = getPersistedState<MovieState>(movieId);
 
@@ -64,9 +56,7 @@ function useMovieFetch(movieId: string): {
     };
 
     void fetchMovie();
-  }, [isValid, movieId]);
-
-  if (!isValid) return { state: null, loading: false, error: false };
+  }, [movieId]);
 
   return { state, loading, error };
 }

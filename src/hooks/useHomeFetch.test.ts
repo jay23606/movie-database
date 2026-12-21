@@ -2,13 +2,18 @@ import { renderHook, waitFor } from "@testing-library/react";
 import { http, HttpResponse } from "msw";
 import { describe, expect, it } from "vitest";
 import { server } from "../test/server";
-import { captureRequest } from "../test/captureRequest";
 import { mockMoviesPage1, BASE } from "../test/handlers";
 import useHomeFetch from "./useHomeFetch";
 
 describe("useHomeFetch", () => {
   it("fetches from /api/movies on mount", async () => {
-    const request = captureRequest("/api/movies", mockMoviesPage1);
+    let capturedUrl = "";
+    server.use(
+      http.get(`${BASE}/api/movies`, ({ request }) => {
+        capturedUrl = request.url;
+        return HttpResponse.json(mockMoviesPage1);
+      }),
+    );
 
     const { result } = renderHook(() => useHomeFetch());
 
@@ -16,7 +21,7 @@ describe("useHomeFetch", () => {
       expect(result.current.loading).toBe(false);
     });
 
-    expect(request()?.href).toContain("/api/movies");
+    expect(capturedUrl).toContain("/api/movies");
     expect(result.current.state.results).toHaveLength(2);
   });
 

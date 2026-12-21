@@ -1,6 +1,6 @@
 import { BACKEND_API_URL } from "./config";
 import type { Cast, Crew, MoviePropTypes } from "./Global.props";
-import { encodeSearchTerm, isValidMovieId } from "./helpers";
+import { encodeSearchTerm } from "./helpers";
 
 /**
  * Represents a collection of movies.
@@ -40,21 +40,6 @@ function searchEndpoint(searchTerm: string, page: number): string {
 }
 
 /**
- * Builds a per-movie endpoint URL. Only numeric IDs are allowed: encoding
- * alone isn't enough, because `.` and `..` are left as-is and the URL parser
- * would resolve them to a different path.
- * @param resource - The endpoint name, e.g. "movie" or "credits".
- * @param movieId - The movie ID.
- * @returns The full endpoint URL.
- * @throws Error if the movie ID is not numeric.
- */
-function movieEndpoint(resource: string, movieId: string): string {
-  if (!isValidMovieId(movieId))
-    throw new Error(`Invalid movie id: ${JSON.stringify(movieId)}`);
-  return `${BACKEND_API_URL}/api/${resource}/${movieId}`;
-}
-
-/**
  * The API object provides methods for fetching movies, movie details, credits, and more.
  */
 const api = {
@@ -76,14 +61,14 @@ const api = {
    * @returns A promise that resolves to a MoviePropTypes object.
    */
   fetchMovie: async (movieId: string): Promise<MoviePropTypes> =>
-    fetchJSON<MoviePropTypes>(movieEndpoint("movie", movieId)),
+    fetchJSON<MoviePropTypes>(`${BACKEND_API_URL}/api/movie/${movieId}`),
   /**
    * Fetches the credits for a specific movie.
    * @param movieId - The ID of the movie.
    * @returns A promise that resolves to a Credits object.
    */
   fetchCredits: async (movieId: string): Promise<Credits> =>
-    fetchJSON<Credits>(movieEndpoint("credits", movieId)),
+    fetchJSON<Credits>(`${BACKEND_API_URL}/api/credits/${movieId}`),
   /**
    * Fetches a list of top rated movies based on the page number.
    * @param page - The page number of the movie list.
