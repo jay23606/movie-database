@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   calcTime,
   convertMoney,
+  encodeSearchTerm,
   getCacheKey,
   getPersistedState,
   pruneSearchCache,
@@ -29,6 +30,23 @@ describe("convertMoney", () => {
     expect(convertMoney(1000000)).toBe("$1,000,000");
     expect(convertMoney(0)).toBe("$0");
     expect(convertMoney(500)).toBe("$500");
+  });
+});
+
+describe("encodeSearchTerm", () => {
+  it("percent-encodes reserved and non-ASCII characters", () => {
+    expect(encodeSearchTerm("R&D #2 + 100% é")).toBe(
+      "R%26D%20%232%20%2B%20100%25%20%C3%A9",
+    );
+  });
+
+  it("keeps well-formed surrogate pairs (emoji) intact", () => {
+    expect(encodeSearchTerm("\u{1F600}")).toBe("%F0%9F%98%80");
+  });
+
+  it("replaces unpaired surrogates with U+FFFD instead of throwing", () => {
+    expect(encodeSearchTerm("a\uD83C")).toBe("a%EF%BF%BD");
+    expect(encodeSearchTerm("\uDE00b")).toBe("%EF%BF%BDb");
   });
 });
 

@@ -4,6 +4,20 @@ import { server } from "./test/server";
 import { api } from "./API";
 import { mockMovie, mockCredits, mockMoviesPage1, BASE } from "./test/handlers";
 
+/**
+ * Mocks GET /api/movies and returns a getter for the last request URL.
+ */
+function captureMoviesRequest(): () => URL | null {
+  let captured: URL | null = null;
+  server.use(
+    http.get(`${BASE}/api/movies`, ({ request }) => {
+      captured = new URL(request.url);
+      return HttpResponse.json(mockMoviesPage1);
+    }),
+  );
+  return () => captured;
+}
+
 describe("api.fetchMovies", () => {
   it("fetches without a search term using only page param", async () => {
     let capturedUrl = "";
@@ -29,6 +43,22 @@ describe("api.fetchMovies", () => {
 
     await api.fetchMovies("batman", 2);
     expect(capturedUrl).toBe(`${BASE}/api/movies?searchTerm=batman&page=2`);
+  });
+
+  it("encodes special characters in the search term", async () => {
+    const request = captureMoviesRequest();
+
+    await api.fetchMovies("Fast & Furious #7 + 100% Amélie", 1);
+    expect(request()?.href).toBe(
+      `${BASE}/api/movies?searchTerm=Fast%20%26%20Furious%20%237%20%2B%20100%25%20Am%C3%A9lie&page=1`,
+    );
+  });
+
+  it("does not throw on a search term with an unpaired surrogate", async () => {
+    const request = captureMoviesRequest();
+
+    await api.fetchMovies("star\uD83C", 1);
+    expect(request()?.searchParams.get("searchTerm")).toBe("star\uFFFD");
   });
 
   it("returns the parsed movies response", async () => {
@@ -153,6 +183,13 @@ describe("api.fetchUpcomingMovies", () => {
     await api.fetchUpcomingMovies(1, "marvel");
     expect(capturedUrl).toBe(`${BASE}/api/movies?searchTerm=marvel&page=1`);
   });
+
+  it("encodes special characters in the search term", async () => {
+    const request = captureMoviesRequest();
+
+    await api.fetchUpcomingMovies(1, "R&D #2");
+    expect(request()?.searchParams.get("searchTerm")).toBe("R&D #2");
+  });
 });
 
 describe("api.fetchNowPlayingMovies", () => {
@@ -180,5 +217,12 @@ describe("api.fetchNowPlayingMovies", () => {
 
     await api.fetchNowPlayingMovies(1, "nolan");
     expect(capturedUrl).toBe(`${BASE}/api/movies?searchTerm=nolan&page=1`);
+  });
+
+  it("encodes special characters in the search term", async () => {
+    const request = captureMoviesRequest();
+
+    await api.fetchNowPlayingMovies(1, "R&D #2");
+    expect(request()?.searchParams.get("searchTerm")).toBe("R&D #2");
   });
 });

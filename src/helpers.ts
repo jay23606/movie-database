@@ -78,9 +78,20 @@ function getPersistedState<T>(key: string): T | null {
   }
 }
 
+/**
+ * URL-encodes a search term. Unpaired UTF-16 surrogates (e.g. half of a
+ * pasted emoji) become U+FFFD first, the same as fetch/URL do, because
+ * `encodeURIComponent` throws a URIError on them.
+ * @param searchTerm - The raw search term entered by the user.
+ * @returns The percent-encoded search term.
+ */
+function encodeSearchTerm(searchTerm: string): string {
+  return encodeURIComponent(searchTerm.replace(/\p{Cs}/gu, "\uFFFD"));
+}
+
 function getCacheKey(prefix: string, searchTerm: string): string {
   return searchTerm
-    ? `${prefix}Search_${encodeURIComponent(searchTerm)}`
+    ? `${prefix}Search_${encodeSearchTerm(searchTerm)}`
     : `${prefix}State`;
 }
 
@@ -124,6 +135,7 @@ function pruneSearchCache(prefix: string): void {
 export {
   calcTime,
   convertMoney,
+  encodeSearchTerm,
   getCacheKey,
   getPersistedState,
   pruneSearchCache,
