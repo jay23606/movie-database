@@ -7,6 +7,15 @@ updates:
     directory: "/"
     schedule:
       interval: "monthly"
+    # Group minor/patch into one PR; majors arrive as separate PRs so a
+    # breaking bump is easy to spot and revert.
+    groups:
+      github-actions:
+        patterns:
+          - "*"
+        update-types:
+          - "minor"
+          - "patch"
 
   - package-ecosystem: "npm"
     directory: "/"
