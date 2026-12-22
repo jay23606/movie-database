@@ -25,7 +25,7 @@ async function fetchJSON<T>(url: string): Promise<T> {
   const response = await fetch(url);
   if (!response.ok)
     throw new Error(`API error: ${response.status} ${response.statusText}`);
-  return (await response.json()) as unknown as T;
+  return (await response.json()) as T;
 }
 
 /**

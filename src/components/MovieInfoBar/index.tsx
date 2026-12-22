@@ -1,4 +1,4 @@
-import React from "react";
+import type React from "react";
 import { calcTime, convertMoney } from "../../helpers";
 import type { MovieInfoBarProps } from "./props";
 import { Content, Wrapper } from "./styles";

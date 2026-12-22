@@ -50,7 +50,7 @@ beforeAll(() => {
 });
 afterEach(() => {
   server.resetHandlers();
-  (localStorage.clear as () => void)();
+  localStorage.clear();
   vi.clearAllMocks();
 });
 afterAll(() => {

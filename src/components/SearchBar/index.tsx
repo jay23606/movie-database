@@ -1,4 +1,5 @@
-import React, { useEffect, useRef, useState } from "react";
+import type React from "react";
+import { useEffect, useRef, useState } from "react";
 import searchIcon from "../../images/search-icon.svg";
 import type { SearchBarProps } from "./props";
 import { Content, Wrapper } from "./styles";

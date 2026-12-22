@@ -95,14 +95,13 @@ describe("useMovieFetch (list hook)", () => {
       title: "Movie B",
       release_date: "2023-06-15",
     };
-    const unsortedFetcher = vi.fn(
-      (): Promise<MoviesState> =>
-        Promise.resolve({
-          page: 1,
-          results: [olderMovie, newerMovie],
-          total_pages: 1,
-          total_results: 2,
-        }),
+    const unsortedFetcher = vi.fn((): Promise<MoviesState> =>
+      Promise.resolve({
+        page: 1,
+        results: [olderMovie, newerMovie],
+        total_pages: 1,
+        total_results: 2,
+      }),
     );
 
     const { result } = renderHook(() =>
@@ -131,14 +130,13 @@ describe("useMovieFetch (list hook)", () => {
       title: "Invalid Date Movie",
       release_date: "not-a-date",
     };
-    const badDateFetcher = vi.fn(
-      (): Promise<MoviesState> =>
-        Promise.resolve({
-          page: 1,
-          results: [invalidMovie, validMovie],
-          total_pages: 1,
-          total_results: 2,
-        }),
+    const badDateFetcher = vi.fn((): Promise<MoviesState> =>
+      Promise.resolve({
+        page: 1,
+        results: [invalidMovie, validMovie],
+        total_pages: 1,
+        total_results: 2,
+      }),
     );
 
     const { result } = renderHook(() =>

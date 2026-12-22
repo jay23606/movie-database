@@ -1,4 +1,4 @@
-import React from "react";
+import type React from "react";
 import { useNavigate } from "react-router-dom";
 import NoImage from "../images/no_image.jpg";
 import { GoBack, Message, Title, Wrapper } from "./NotFound.styles";

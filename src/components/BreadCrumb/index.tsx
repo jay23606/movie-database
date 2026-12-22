@@ -5,7 +5,7 @@
  * @param {BreadCrumbProps} props - The props object containing the movie title.
  * @returns {JSX.Element} The rendered breadcrumb component.
  */
-import React from "react";
+import type React from "react";
 import { useNavigate } from "react-router-dom";
 import type { BreadCrumbProps } from "./props";
 import { Content, Wrapper } from "./styles";

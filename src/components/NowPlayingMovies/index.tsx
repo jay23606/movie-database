@@ -1,4 +1,5 @@
-import React, { useEffect } from "react";
+import type React from "react";
+import { useEffect } from "react";
 import { BACKDROP_SIZE, IMAGE_BASE_URL, POSTER_SIZE } from "../../config";
 import useNowPlayingMovies from "../../hooks/useNowPlayingMovies";
 import NoImage from "../../images/no_image.jpg";

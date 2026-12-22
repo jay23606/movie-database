@@ -1,0 +1,59 @@
+name: CI
+
+# Lint, format-check, type-check, test and build every PR to main and every
+# push to main. Merge Gatekeeper (the required check) waits on this job, so
+# a failure here blocks merges, including Dependabot auto-merges.
+on:
+  pull_request:
+    branches: ["main"]
+  push:
+    branches: ["main"]
+
+# Superseded runs on the same PR are cancelled. Each push to main gets its
+# own group (keyed by commit SHA), so no run on main is ever cancelled, not
+# even a pending one, and every commit on main gets its own result.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.event.pull_request.number || github.sha }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: lts/*
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Check formatting
+        run: npm run prettier:check
+
+      # vite build does not type-check, so run tsc separately.
+      - name: Type-check
+        run: npm run typecheck
+
+      # Vitest runs once, without watching, when CI is set (Actions sets it).
+      - name: Test
+        run: npm test
+
+      - name: Build
+        run: npm run build

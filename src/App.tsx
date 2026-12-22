@@ -1,4 +1,4 @@
-import React from "react";
+import type React from "react";
 import { HelmetProvider } from "react-helmet-async";
 import { Route, BrowserRouter as Router, Routes } from "react-router-dom";
 import Header from "./components/Header";

@@ -1,4 +1,4 @@
-import React from "react";
+import type React from "react";
 import type { GridProps } from "./props";
 import { Content, Wrapper } from "./styles";
 

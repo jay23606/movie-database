@@ -1,4 +1,4 @@
-import React from "react";
+import type React from "react";
 import { COMPANY_POSTER_SIZE, IMAGE_BASE_URL, POSTER_SIZE } from "../../config";
 import NoImage from "../../images/no_image.jpg";
 import Thumb from "../Thumb";

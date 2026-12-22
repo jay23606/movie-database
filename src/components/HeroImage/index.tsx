@@ -1,4 +1,4 @@
-import React from "react";
+import type React from "react";
 import type { HeroImageProps } from "./props";
 import { BackgroundImage, Content, Overlay, Text, Wrapper } from "./styles";
 
