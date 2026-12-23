@@ -5,6 +5,13 @@ export default defineConfig({
   plugins: [react()],
   test: {
     environment: "happy-dom",
+    environmentOptions: {
+      happyDOM: {
+        // msw 3 leaves happy-dom's fetch in place, so without this every API
+        // call sends a CORS preflight that no handler matches.
+        settings: { fetch: { disableSameOriginPolicy: true } },
+      },
+    },
     globals: true,
     setupFiles: ["./src/test/setup.ts"],
     env: {
