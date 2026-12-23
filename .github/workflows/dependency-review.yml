@@ -12,7 +12,7 @@ on:
   pull_request:
     branches: ["main"]
 
-# https://docs.github.com/en/enterprise-cloud@latest/code-security/supply-chain-security/understanding-your-software-supply-chain/using-the-dependency-submission-api
+# A new push to the same PR supersedes the previous review run.
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
   cancel-in-progress: true
@@ -22,24 +22,14 @@ permissions:
   # Required for comment-summary-in-pr to post results as a PR comment.
   pull-requests: write
 
-env:
-  # Opt into Node.js 24 now ahead of the June 2, 2026 forced migration.
-  # Avoids a breaking change when GitHub drops Node.js 20 support for actions.
-  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
-
 jobs:
   dependency-review:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      # Check out the repository so the action can read the manifest files.
-      - name: Checkout repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          fetch-depth: 1
-
-      # Scan changed dependency files and fail if any known vulnerability
-      # at low severity or higher is introduced by this PR.
+      # Compare dependencies through GitHub's API (no checkout needed) and fail
+      # if this PR introduces a known vulnerability of low severity or higher
+      # in a runtime dependency. Dev dependencies don't fail the check.
       # Commonly enabled options, see https://github.com/actions/dependency-review-action#configuration-options for all available options.
       - name: Dependency Review
         uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1

@@ -11,16 +11,13 @@ on:
 
 # Superseded runs on the same PR are cancelled. Each push to main gets its
 # own group (keyed by commit SHA), so no run on main is ever cancelled, not
-# even a pending one, and every commit on main gets its own result.
+# even a pending one.
 concurrency:
   group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.event.pull_request.number || github.sha }}
   cancel-in-progress: true
 
 permissions:
   contents: read
-
-env:
-  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
 
 jobs:
   ci:

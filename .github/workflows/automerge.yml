@@ -21,9 +21,6 @@ permissions:
   pull-requests: write
   contents: write
 
-env:
-  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
-
 jobs:
   review-dependabot-pr:
     runs-on: ubuntu-latest
