@@ -19,8 +19,6 @@ styles:
   - changed-files:
       - any-glob-to-any-file:
           - src/**/*.styles.ts
-          - src/**/*.styles.tsx
-          - src/Global.styles.ts
 
 api:
   - changed-files:
@@ -39,7 +37,6 @@ dependencies:
       - any-glob-to-any-file:
           - package.json
           - package-lock.json
-          - yarn.lock
 
 github_actions:
   - changed-files:
@@ -69,7 +66,6 @@ configuration:
 build:
   - changed-files:
       - any-glob-to-any-file:
-          - dist/**
           - vite.config.ts
 
 images:

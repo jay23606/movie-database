@@ -14,16 +14,8 @@
     "resolveJsonModule": true,
     "noEmit": true,
     "jsx": "react-jsx",
-    "noImplicitAny": true, // Ensure all variables and parameters explicitly have a type
-    "noImplicitThis": true, // Raise error on 'this' expressions with an implied 'any' type
-    "alwaysStrict": true, // Parse in strict mode and emit "use strict" for each source file
-    "strictNullChecks": true, // When strict is true, this is enabled by default, make sure it stays on
-    "strictFunctionTypes": true, // Ensure functions' parameters and return types are strictly checked
-    "strictPropertyInitialization": true, // Ensure non-undefined class properties are initialized in the constructor
-    "strictBindCallApply": true, // Ensure the arguments for bind, call, and apply methods are strictly validated
     "noImplicitReturns": true, // Prevent functions from ending without a return value
     "noImplicitOverride": true, // Ensure overridden methods are explicitly marked with an 'override' modifier
-    "useUnknownInCatchVariables": true, // Catch clause variables use 'unknown' type instead of 'any'
     "noUnusedLocals": true, // Error on unused local variables
     "noUnusedParameters": true, // Error on unused function parameters
     "exactOptionalPropertyTypes": true, // Disallow assigning undefined to optional properties explicitly

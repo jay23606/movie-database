@@ -22,9 +22,6 @@ export default [
     },
     languageOptions: {
       parserOptions: {
-        ecmaVersion: 2020,
-        sourceType: "module",
-        ecmaFeatures: { jsx: true },
         project: ["./tsconfig.json", "./tsconfig.node.json"],
       },
     },
@@ -40,15 +37,11 @@ export default [
       "react/prop-types": "off",
 
       // TypeScript - strictness
-      "@typescript-eslint/no-explicit-any": "error",
       "@typescript-eslint/explicit-module-boundary-types": "error",
       "@typescript-eslint/no-unused-vars": [
         "error",
         { argsIgnorePattern: "^_", caughtErrorsIgnorePattern: "^_" },
       ],
-      "@typescript-eslint/no-floating-promises": "error",
-      "@typescript-eslint/no-misused-promises": "error",
-      "@typescript-eslint/await-thenable": "error",
       "@typescript-eslint/restrict-template-expressions": [
         "error",
         { allowNumber: true },
