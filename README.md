@@ -24,7 +24,7 @@ The app runs at `http://localhost:5173`.
 | `npm test`               | Run tests with Vitest                  |
 | `npm run test:ui`        | Run tests with Vitest UI               |
 | `npm run test:coverage`  | Run tests with coverage report         |
-| `npm run release`        | Create a release with standard-version |
+| `npm run release`        | Release with commit-and-tag-version    |
 
 ## Dependencies
 
